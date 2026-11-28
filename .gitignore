@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # Binder photos used only as local input for recipe extraction
 scans/
+
+# Reviewed recipe files waiting to be seeded into MongoDB (the database is the source of truth)
+/recipes/

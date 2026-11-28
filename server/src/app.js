@@ -1,4 +1,5 @@
 import express from 'express'
+import { recipesRouter } from './routes/recipes.js'
 
 export function createApp() {
   const app = express()
@@ -9,6 +10,8 @@ export function createApp() {
   app.get('/api/health', (req, res) => {
     res.json({ ok: true })
   })
+
+  app.use('/api/recipes', recipesRouter)
 
   return app
 }
