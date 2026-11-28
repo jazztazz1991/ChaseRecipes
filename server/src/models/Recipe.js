@@ -14,6 +14,27 @@ const ingredientSchema = new mongoose.Schema(
     unit: { type: String, enum: UNITS, default: null },
     item: { type: String, required: true, trim: true },
     note: { type: String, trim: true },
+    // "Serve with" extras the directions mention but the card didn't list.
+    optional: { type: Boolean, default: false },
+  },
+  subdocOptions,
+)
+
+// Per serving, as printed on the binder cards. Stored for later use; not shown on the site yet.
+const nutritionSchema = new mongoose.Schema(
+  {
+    calories: Number,
+    saturatedFatG: Number,
+    totalFatG: Number,
+    proteinG: Number,
+    carbohydratesG: Number,
+    cholesterolMg: Number,
+    sodiumMg: Number,
+    fiberG: Number,
+    ironMg: Number,
+    vitaminAIu: Number,
+    vitaminCMg: Number,
+    alcoholG: Number,
   },
   subdocOptions,
 )
@@ -47,6 +68,7 @@ const recipeSchema = new mongoose.Schema(
     ingredientGroups: { type: [ingredientGroupSchema], default: [] },
     steps: { type: [stepSchema], default: [] },
     notes: { type: String, default: null },
+    nutrition: { type: nutritionSchema, default: null },
   },
   { timestamps: true, versionKey: false },
 )
