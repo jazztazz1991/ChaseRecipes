@@ -1,0 +1,19 @@
+import { Router } from 'express'
+import { Recipe } from '../models/Recipe.js'
+
+const LIST_FIELDS = 'slug title from tags servings prepMinutes cookMinutes'
+
+export const recipesRouter = Router()
+
+recipesRouter.get('/', async (req, res) => {
+  const recipes = await Recipe.find().select(LIST_FIELDS).sort({ title: 1 }).lean()
+  res.json(recipes)
+})
+
+recipesRouter.get('/:slug', async (req, res) => {
+  const recipe = await Recipe.findOne({ slug: req.params.slug }).lean()
+  if (!recipe) {
+    return res.status(404).json({ error: 'Recipe not found' })
+  }
+  res.json(recipe)
+})
