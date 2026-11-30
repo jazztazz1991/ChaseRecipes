@@ -1,6 +1,39 @@
 :root {
   color-scheme: light dark;
-  font: 18px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --desk: #d9cab0;
+  --paper: #fffdf6;
+  --ink: #1f1b16;
+  --ink-soft: #5c5348;
+  --rule: #e2d9c8;
+  --accent: #8a3b12;
+  --hole-edge: rgb(0 0 0 / 0.18);
+  --tab-ink: #1f1b16;
+  --shadow-page: 0 1px 2px rgb(0 0 0 / 0.15), 0 8px 24px rgb(0 0 0 / 0.12);
+
+  /* Tinos matches the Times New Roman of the printed sheets and is free and open source. */
+  --font-sheet: Tinos, 'Times New Roman', Times, serif;
+  --font-ui: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --tap: 48px;
+  --radius: 6px;
+
+  font: 18px/1.5 var(--font-ui);
+  color: var(--ink);
+  background: var(--desk);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #161412;
+    --paper: #2a2622;
+    --ink: #f1e9dc;
+    --ink-soft: #c2b7a6;
+    --rule: #433c35;
+    --accent: #e9a46a;
+    --hole-edge: rgb(0 0 0 / 0.5);
+    --shadow-page: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.4);
+  }
 }
 
 *,
@@ -11,4 +44,164 @@
 
 body {
   margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.status {
+  color: var(--ink-soft);
+}
+
+.page-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-sheet);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+}
+
+.page-subtitle {
+  margin: 2rem 0 0.5rem;
+  font-family: var(--font-sheet);
+  font-size: 1.3rem;
+}
+
+.contents-sections {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+  padding: 0.5rem 1rem;
+  border-left: 10px solid var(--tab-color);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--tab-color) 18%, transparent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contents-count {
+  color: var(--ink-soft);
+}
+
+.recipe-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recipe-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0.6rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.recipe-link-title {
+  font-family: var(--font-sheet);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.recipe-link-credit {
+  color: var(--ink-soft);
+  font-family: var(--font-sheet);
+  font-style: italic;
+}
+
+.recipe-link-section {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.recipe-link-section::before {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  background: var(--tab-color);
+}
+
+/* Page flip. Pages turn around the binder rings on the left edge.
+   Forward: the old page swings away to reveal the new one. Back: the new page swings into place. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(page) {
+  animation-duration: 320ms;
+}
+
+::view-transition-old(page),
+::view-transition-new(page) {
+  transform-origin: left center;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-flip='forward']::view-transition-old(page) {
+  z-index: 1;
+  animation: flip-away 320ms ease-in both;
+}
+
+html[data-flip='back']::view-transition-new(page) {
+  z-index: 1;
+  animation: flip-in 320ms ease-out both;
+}
+
+@keyframes flip-away {
+  to {
+    transform: perspective(1800px) rotateY(-95deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes flip-in {
+  from {
+    transform: perspective(1800px) rotateY(-95deg);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

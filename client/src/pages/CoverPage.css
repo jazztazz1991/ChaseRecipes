@@ -1,0 +1,49 @@
+.cover-desk {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.5rem;
+}
+
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  width: min(88vw, 62dvh);
+  aspect-ratio: 8.5 / 11;
+  padding: 2rem 2rem 2rem 3.5rem;
+  border-radius: 6px 10px 10px 6px;
+  background: linear-gradient(135deg, #34573e, #23402c);
+  color: #f6efdf;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--shadow-page);
+  view-transition-name: page;
+}
+
+/* The binder spine. */
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1.75rem;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.1));
+}
+
+.cover-title {
+  font-family: var(--font-sheet);
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.cover-open {
+  padding: 0.6rem 1.75rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 600;
+}

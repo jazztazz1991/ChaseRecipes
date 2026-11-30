@@ -1,7 +1,8 @@
 import { Router } from 'express'
 import { Recipe } from '../models/Recipe.js'
 
-const LIST_FIELDS = 'slug title from tags servings prepMinutes cookMinutes'
+// Ingredient names are included so the client can search by ingredient without loading every full recipe.
+const LIST_FIELDS = 'slug title from tags servings prepMinutes cookMinutes ingredientGroups.items.item'
 
 export const recipesRouter = Router()
 

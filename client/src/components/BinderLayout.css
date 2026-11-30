@@ -1,0 +1,123 @@
+.desk {
+  min-height: 100dvh;
+  padding-bottom: 2rem;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--desk);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.08);
+}
+
+.topbar-title {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-family: var(--font-sheet);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.binder {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+}
+
+/* Phone: divider tabs as a scrollable row along the top of the page. */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem 0;
+  scrollbar-width: none;
+}
+
+.tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 1rem;
+  border-radius: 10px 10px 0 0;
+  background: var(--tab-color);
+  color: var(--tab-ink);
+  font-weight: 600;
+  text-decoration: none;
+  filter: saturate(0.6) brightness(0.92);
+}
+
+.tab[aria-current='page'] {
+  filter: none;
+}
+
+.page {
+  position: relative;
+  min-height: 70dvh;
+  padding: 1.25rem 1rem 2rem;
+  border-top: 6px solid var(--section-color);
+  border-radius: 2px 2px 4px 4px;
+  background: var(--paper);
+  box-shadow: var(--shadow-page);
+  view-transition-name: page;
+}
+
+/* Tablet and up: tabs down the right edge, ring holes down the left, like the real binder. */
+@media (min-width: 768px) {
+  .binder {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'page tabs';
+    align-items: start;
+    padding: 1rem;
+  }
+
+  .tabs {
+    grid-area: tabs;
+    flex-direction: column;
+    gap: 0.4rem;
+    overflow: visible;
+    padding: 2.5rem 0 0;
+  }
+
+  .tab {
+    writing-mode: vertical-rl;
+    justify-content: center;
+    min-width: var(--tap);
+    padding: 1.1rem 0;
+    border-radius: 0 10px 10px 0;
+  }
+
+  .tab[aria-current='page'] {
+    margin-left: -4px;
+    padding-left: 4px;
+  }
+
+  .page {
+    grid-area: page;
+    padding: 2rem 2.5rem 3rem 5rem;
+    border-top: none;
+    border-right: 6px solid var(--section-color);
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1.5rem;
+    width: 24px;
+    background:
+      radial-gradient(circle, var(--desk) 9px, var(--hole-edge) 10px, transparent 11px) 50% 8% / 24px 24px no-repeat,
+      radial-gradient(circle, var(--desk) 9px, var(--hole-edge) 10px, transparent 11px) 50% 50% / 24px 24px no-repeat,
+      radial-gradient(circle, var(--desk) 9px, var(--hole-edge) 10px, transparent 11px) 50% 92% / 24px 24px no-repeat;
+  }
+}
