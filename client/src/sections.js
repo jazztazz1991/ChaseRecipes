@@ -2,6 +2,7 @@
 export const SECTIONS = [
   { id: 'appetizers', tag: 'appetizer', name: 'Appetizers', color: '#e9a23b' },
   { id: 'soups', tag: 'soup', name: 'Soups', color: '#86b56f' },
+  { id: 'casseroles', tag: 'casserole', name: 'Casseroles', color: '#c9764a' },
   { id: 'main-dishes', tag: 'main-dish', name: 'Main Dishes', color: '#6b9bd6' },
   { id: 'desserts', tag: 'dessert', name: 'Desserts', color: '#d98bb3' },
 ]
