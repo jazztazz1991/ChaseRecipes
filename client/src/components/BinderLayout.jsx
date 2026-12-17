@@ -23,9 +23,14 @@ export default function BinderLayout() {
         <FlipLink to="/contents" direction="back" className="topbar-title">
           Chase Family Recipes
         </FlipLink>
-        <button type="button" className="button" onClick={() => setSearchOpen(true)}>
-          Search
-        </button>
+        <div className="topbar-actions">
+          <FlipLink to="/" direction="back" className="button">
+            Cover
+          </FlipLink>
+          <button type="button" className="button" onClick={() => setSearchOpen(true)}>
+            Search
+          </button>
+        </div>
       </header>
 
       <div className="binder" style={{ '--section-color': activeSection?.color ?? 'var(--rule)' }}>
