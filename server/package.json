@@ -8,7 +8,8 @@
     "start": "node src/index.js",
     "seed": "node --env-file-if-exists=.env scripts/seed-recipes.js",
     "backup": "node --env-file-if-exists=.env scripts/backup-recipes.js",
-    "restore": "node --env-file-if-exists=.env scripts/restore-recipes.js"
+    "restore": "node --env-file-if-exists=.env scripts/restore-recipes.js",
+    "set-cover": "node --env-file-if-exists=.env scripts/set-cover.js"
   },
   "dependencies": {
     "express": "^5.3.0",

@@ -5,22 +5,26 @@
   padding: 1.5rem;
 }
 
+/* The purple binder, with the printed cover slipped into its clear front pocket. */
 .cover {
+  --binder: #4d2a5e;
+  --check: #d7262e;
+  --check-size: 3.2cqi;
+  /* A named width because percentage padding would be measured against the page, not the cover. */
+  --cover-width: min(88vw, 62dvh);
+
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2.5rem;
-  width: min(88vw, 62dvh);
+  width: var(--cover-width);
   aspect-ratio: 8.5 / 11;
-  padding: 2rem 2rem 2rem 3.5rem;
+  padding: calc(var(--cover-width) * 0.03) calc(var(--cover-width) * 0.03) calc(var(--cover-width) * 0.03)
+    calc(var(--cover-width) * 0.09);
   border-radius: 6px 10px 10px 6px;
-  background: linear-gradient(135deg, #34573e, #23402c);
-  color: #f6efdf;
-  text-align: center;
+  background: linear-gradient(135deg, #5e3572, var(--binder));
+  color: #1f1b16;
   text-decoration: none;
   box-shadow: var(--shadow-page);
+  container-type: inline-size;
   view-transition-name: page;
 }
 
@@ -29,21 +33,80 @@
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
-  width: 1.75rem;
+  width: 6%;
   border-radius: 6px 0 0 6px;
   background: linear-gradient(90deg, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.1));
 }
 
+/* Like the printed cover, the checkered border runs along the top and right edges only. */
+.cover-sheet {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  padding: calc(var(--check-size) * 2) calc(var(--check-size) * 2) 0 0;
+  background: repeating-conic-gradient(var(--check) 0 25%, #fff 0 50%) 0 0 / calc(var(--check-size) * 2)
+    calc(var(--check-size) * 2);
+}
+
+.cover-paper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3cqi;
+  min-width: 0;
+  padding: 7cqi 6cqi 5cqi;
+  background: #fffdf6;
+  text-align: center;
+}
+
 .cover-title {
+  margin: 0;
   font-family: var(--font-sheet);
-  font-size: clamp(2rem, 8vw, 3rem);
+  font-size: 8.5cqi;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.cover-dedication {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 4cqi;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cover-recipient {
+  font-family: var(--font-sheet);
+  font-size: 7cqi;
+}
+
+/* Fills whatever height is left, so the cover never overflows on short screens. */
+.cover-photo {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+
+.cover-caption {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 3.6cqi;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .cover-open {
-  padding: 0.6rem 1.75rem;
+  margin-top: auto;
+  padding: 1.2cqi 5cqi;
   border: 2px solid currentColor;
   border-radius: 999px;
+  font-size: 3.6cqi;
   font-weight: 600;
 }
