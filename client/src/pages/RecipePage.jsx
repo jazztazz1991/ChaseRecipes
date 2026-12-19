@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import ApprovedStamp from '../components/ApprovedStamp.jsx'
 import StatusMessage from '../components/StatusMessage.jsx'
 import { useRecipes } from '../data/RecipesContext.jsx'
 import { useRecipe } from '../data/useRecipe.js'
@@ -31,6 +32,12 @@ export default function RecipePage() {
         {recipe.from && <p className="sheet-credit">{recipe.from}</p>}
         <RecipeMeta recipe={recipe} />
         {recipe.notes && <p className="sheet-notes">{recipe.notes}</p>}
+        {recipe.handwrittenNotes && <p className="sheet-handwritten">{recipe.handwrittenNotes}</p>}
+        {recipe.approved && (
+          <div className="sheet-stamp">
+            <ApprovedStamp />
+          </div>
+        )}
       </header>
 
       <section aria-labelledby="ingredients-heading">

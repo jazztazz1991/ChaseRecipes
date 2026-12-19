@@ -8,6 +8,11 @@ const coverSchema = new mongoose.Schema(
     dedication: { type: String, trim: true },
     recipient: { type: String, trim: true },
     captionLines: { type: [String], default: [] },
+    // The note shown at the top of Contents, the first page inside the cover.
+    welcome: {
+      paragraphs: { type: [String], default: [] },
+      signature: { type: String, trim: true },
+    },
     photo: {
       data: Buffer,
       contentType: String,

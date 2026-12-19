@@ -68,6 +68,10 @@ const recipeSchema = new mongoose.Schema(
     ingredientGroups: { type: [ingredientGroupSchema], default: [] },
     steps: { type: [stepSchema], default: [] },
     notes: { type: String, default: null },
+    // Kept apart from the printed notes so the site can show it in handwriting, as on the card.
+    handwrittenNotes: { type: String, default: null, trim: true },
+    // Grandma's own favorites, from her praise on the cards. Shown as an "approved" stamp.
+    approved: { type: Boolean, default: false },
     nutrition: { type: nutritionSchema, default: null },
   },
   { timestamps: true, versionKey: false },
