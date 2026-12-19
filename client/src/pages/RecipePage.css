@@ -67,7 +67,7 @@
 .sheet-heading {
   margin: 2rem 0 0.75rem;
   padding-bottom: 0.25rem;
-  border-bottom: 2px solid var(--section-color);
+  border-bottom: 2px solid var(--section-edge);
   color: var(--ink-soft);
   font-family: var(--font-ui);
   font-size: 0.95rem;
