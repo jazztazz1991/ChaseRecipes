@@ -1,3 +1,4 @@
+import CoverFood from '../components/CoverFood.jsx'
 import { useCover } from '../data/useCover.js'
 import FlipLink from '../navigation/FlipLink.jsx'
 import './CoverPage.css'
@@ -12,9 +13,13 @@ export default function CoverPage() {
       <FlipLink to="/contents" className="cover" aria-label="Open the recipe binder">
         <div className="cover-sheet">
           <div className="cover-paper">
-            <h1 className="cover-title">{cover?.title ?? 'Chase Family Recipes'}</h1>
-            {cover && <CoverDetails cover={cover} />}
-            <span className="cover-open">Open</span>
+            <CoverFood side="left" />
+            <div className="cover-content">
+              <h1 className="cover-title">{cover?.title ?? 'Chase Family Recipes'}</h1>
+              {cover && <CoverDetails cover={cover} />}
+              <span className="cover-open">Open</span>
+            </div>
+            <CoverFood side="bottom" />
           </div>
         </div>
       </FlipLink>

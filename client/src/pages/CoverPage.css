@@ -48,16 +48,60 @@
     calc(var(--check-size) * 2);
 }
 
+/* Food runs down the left side and along the bottom, framing the words and photo. */
 .cover-paper {
   flex: 1;
+  display: grid;
+  grid-template-columns: 10cqi minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 12cqi;
+  min-width: 0;
+  padding: 2cqi 2cqi 1.5cqi;
+  background: #fffdf6;
+}
+
+.cover-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3cqi;
-  min-width: 0;
-  padding: 7cqi 6cqi 5cqi;
-  background: #fffdf6;
+  gap: 2.6cqi;
+  min-height: 0;
+  padding: 5cqi 2cqi 2cqi 4cqi;
   text-align: center;
+}
+
+.cover-food {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.cover-food img {
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.cover-food-left {
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cover-food-left img {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.cover-food-bottom {
+  grid-column: 1 / -1;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2cqi;
+}
+
+.cover-food-bottom img {
+  flex: 0 1 auto;
+  height: 100%;
 }
 
 .cover-title {
