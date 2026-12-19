@@ -1,12 +1,12 @@
-# Render Blueprint: create both services with New → Blueprint in the Render dashboard.
+# Render Blueprint: create the site with New → Blueprint in the Render dashboard.
+# One web service runs the API and serves the built React app, so there's only one thing to wake up.
 services:
   - type: web
-    name: chaserecipes-api
+    name: chaserecipes
     runtime: node
     plan: free
-    rootDir: server
-    buildCommand: npm ci
-    startCommand: npm start
+    buildCommand: npm ci --prefix server && npm ci --prefix client && npm run build --prefix client
+    startCommand: npm start --prefix server
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
@@ -14,23 +14,3 @@ services:
       # Set in the dashboard so the database password never lands in this public repo.
       - key: MONGODB_URI
         sync: false
-
-  - type: web
-    name: chaserecipes
-    runtime: static
-    rootDir: client
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: NODE_VERSION
-        value: "24"
-    routes:
-      # Proxies the API through the site's own domain so the login cookie stays first-party.
-      # If Render gives the API a different onrender.com address, update this to match.
-      - type: rewrite
-        source: /api/*
-        destination: https://chaserecipes-api.onrender.com/api/*
-      # Lets the React router handle deep links; real files like the JS bundle are served first.
-      - type: rewrite
-        source: /*
-        destination: /index.html
