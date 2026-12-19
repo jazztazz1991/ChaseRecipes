@@ -1,4 +1,5 @@
 import express from 'express'
+import { coverRouter } from './routes/cover.js'
 import { recipesRouter } from './routes/recipes.js'
 
 export function createApp() {
@@ -12,6 +13,7 @@ export function createApp() {
   })
 
   app.use('/api/recipes', recipesRouter)
+  app.use('/api/cover', coverRouter)
 
   return app
 }
