@@ -71,7 +71,11 @@
   padding: 1.25rem 1rem 2rem;
   border-top: 6px solid var(--section-color);
   border-radius: 2px 2px 4px 4px;
-  background: var(--paper);
+  /* The shine covers the top of the sheet only, where light catches a sheet protector. */
+  background:
+    var(--paper-shine) top / 100% 40rem no-repeat,
+    var(--paper-grain),
+    var(--paper);
   box-shadow: var(--shadow-page);
   view-transition-name: page;
 }

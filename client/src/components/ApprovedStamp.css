@@ -1,0 +1,58 @@
+.stamp {
+  --stamp-ink: #c0262d;
+
+  color: var(--stamp-ink);
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* Uneven ink, like a real rubber stamp pressed onto paper. */
+  mask-image: radial-gradient(circle at 30% 40%, #000 55%, rgb(0 0 0 / 0.75) 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .stamp {
+    --stamp-ink: #ff7a7f;
+  }
+}
+
+.stamp-large {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 8.25rem;
+  aspect-ratio: 1;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  outline: 1.5px solid currentColor;
+  outline-offset: 3px;
+  line-height: 1.15;
+  text-align: center;
+  transform: rotate(-12deg);
+}
+
+.stamp-name {
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+}
+
+.stamp-word {
+  font-size: 1.05rem;
+}
+
+.stamp-stars {
+  font-size: 0.6rem;
+}
+
+.stamp-small {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}

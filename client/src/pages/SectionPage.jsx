@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import ApprovedStamp from '../components/ApprovedStamp.jsx'
 import StatusMessage from '../components/StatusMessage.jsx'
 import { useRecipes } from '../data/RecipesContext.jsx'
 import FlipLink from '../navigation/FlipLink.jsx'
@@ -25,7 +26,10 @@ export default function SectionPage() {
           {sectionRecipes.map((recipe) => (
             <li key={recipe.slug}>
               <FlipLink to={`/s/${section.id}/${recipe.slug}`} className="recipe-link">
-                <span className="recipe-link-title">{recipe.title}</span>
+                <span className="recipe-link-title">
+                  {recipe.title}
+                  {recipe.approved && <ApprovedStamp size="small" />}
+                </span>
                 {recipe.from && <span className="recipe-link-credit">{recipe.from}</span>}
               </FlipLink>
             </li>

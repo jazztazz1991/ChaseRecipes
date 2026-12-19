@@ -10,8 +10,8 @@ coverRouter.get('/', async (req, res) => {
   if (!cover) {
     return res.status(404).json({ error: 'No cover has been set' })
   }
-  const { title, dedication, recipient, captionLines, photo } = cover
-  res.json({ title, dedication, recipient, captionLines, hasPhoto: Boolean(photo?.contentType) })
+  const { title, dedication, recipient, captionLines, welcome, photo } = cover
+  res.json({ title, dedication, recipient, captionLines, welcome, hasPhoto: Boolean(photo?.contentType) })
 })
 
 coverRouter.get('/photo', async (req, res) => {
